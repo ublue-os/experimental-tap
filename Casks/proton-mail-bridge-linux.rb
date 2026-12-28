@@ -37,10 +37,19 @@ cask "proton-mail-bridge-linux" do
               "Icon=proton-mail-bridge", audit_result: false
     copy "usr/share/applications/protonmail-bridge.desktop",
          ".local/share/applications/proton-mail-bridge.desktop", target_base: :home
+
+    # Hidden entry matching the window's Wayland app ID, which provides the window icon.
+    inreplace "usr/share/applications/ch.proton.bridge-gui.desktop", /^Exec=.*/,
+              "Exec={{HOMEBREW_PREFIX}}/bin/proton-mail-bridge", audit_result: false
+    inreplace "usr/share/applications/ch.proton.bridge-gui.desktop", /^Icon=.*/,
+              "Icon=proton-mail-bridge", audit_result: false
+    copy "usr/share/applications/ch.proton.bridge-gui.desktop",
+         ".local/share/applications/ch.proton.bridge-gui.desktop", target_base: :home
   end
 
   uninstall_postflight_steps do
     remove ".local/share/applications/proton-mail-bridge.desktop", base: :home
+    remove ".local/share/applications/ch.proton.bridge-gui.desktop", base: :home
     remove ".local/share/icons/hicolor/scalable/apps/proton-mail-bridge.svg", base: :home
   end
 
