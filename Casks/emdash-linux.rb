@@ -1,6 +1,6 @@
 cask "emdash-linux" do
-  version "1.2.34"
-  sha256 "d28c5ff6bcf56d601f503d60fc0b6f79afacb00828a47b15f233550faa3ca61a"
+  version "1.2.35"
+  sha256 "8a72b355d80d222c8d4352b392a506cda33294bb90ac260b75fe3db20e404221"
 
   url "https://github.com/generalaction/emdash/releases/download/v#{version}/emdash-x86_64.AppImage"
   name "Emdash"
