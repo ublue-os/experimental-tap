@@ -1,8 +1,8 @@
 class Distrobox2 < Formula
   desc "Use any linux distribution inside your terminal. (Release Candidate for v2)"
   homepage "https://github.com/89luca89/distrobox"
-  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a"
+  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "5ada51420b326985bc16f99a1f3c6bd887a03f20ba203d7cb12d9baca3b8dbff"
   license "GPL-3.0-or-later"
   head "https://github.com/89luca89/distrobox.git", branch: "main"
 
