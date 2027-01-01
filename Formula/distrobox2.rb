@@ -13,10 +13,9 @@ class Distrobox2 < Formula
   end
 
   bottle do
-    root_url "https://github.com/ublue-os/homebrew-experimental-tap/releases/download/distrobox2-2.0.0-rc.3"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "275e35c2ea762ce4797200c396b23606330447d3eb046884b8b78d2f7fe6b330"
-    sha256 cellar: :any,                 x86_64_linux: "96795b7980eec6c109362d0692932b3ba9e1ce26a41f9ea2a3378b2581092456"
+    root_url "https://github.com/ublue-os/homebrew-experimental-tap/releases/download/distrobox2-2.0.1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "a838cab47c0849cbb413cb70cb33aff067dd76b21ec46d00e49d22ce3268d833"
+    sha256 cellar: :any,                 x86_64_linux: "bcda3b779210de5a565c0c31ecbb2c939d2ff3923848bb615a35c39f788a4c5a"
   end
 
   depends_on "go" => :build
