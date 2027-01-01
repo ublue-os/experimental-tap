@@ -39,6 +39,16 @@ cask "claude-desktop-linux" do
               "Icon=claude-desktop", audit_result: false
   end
 
+  postflight_steps do
+    # Claude's "run on startup" entry uses the versioned Caskroom path, which upgrades remove.
+    if_path_exists ".config/autostart/claude-desktop.desktop", base: :home do
+      # Lets the sandbox write `inreplace`'s temporary file next to the entry.
+      mkdir_p ".config/autostart", base: :home
+      inreplace ".config/autostart/claude-desktop.desktop", /^Exec=.*/,
+                "Exec={{HOMEBREW_PREFIX}}/bin/claude-desktop --startup", base: :home, audit_result: false
+    end
+  end
+
   zap trash: [
     "~/.cache/Claude",
     "~/.config/Claude",
